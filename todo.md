@@ -10,6 +10,7 @@
 
 - **현재 단계**: **Phase 1 — 통합 대시보드 뷰 & 핵심 프로세스 구축 단계** (`Phase 0` 사전 아키텍처·문서·하네스 구축 완료)
 - **최근 완료 작업**:
+  - **[AI 하네스 품질 게이트 개편] 매 응답 `Stop` 훅(`verify-stop-gate.mjs`) 제거, 토큰 절약형 테스트 래퍼(`pnpm test:compact` / `run-tests-compact.mjs`) 신설 및 공통 품질 게이트(`verify-quality-gate.mjs`)를 `lefthook pre-push` · `PreToolUse`(`gh pr create` / `git push --no-verify`)로 일원화 완료** (`.agents/hooks.json`, `lefthook.yml`, `scripts/`, `package.json`, `GEMINI.md`, `Study 03`, `Study 06`, `Vitest 52개 파일 / 189건` 통과, PR #22)
   - **[루트 테스트 인프라 정비] 워크스페이스 중앙 `pnpm catalog` `Vitest v4 (4.1.12)` 업그레이드, `engines.node >=22.12.0` 정렬, 루트 `tsconfig.json` 신설 및 Mac `Node v24` + `jsdom` `AbortSignal` 호환성 근본 해결 완료** (`pnpm-workspace.yaml`, `package.json`, `tsconfig.json`, `README.md`, `Study 06`, `Vitest 52개 파일 / 182건` 통과, PR #21)
   - **[Step 1.3/1.5 후속 정비] `remote-products` `Mode A` 이벤트 발신자 식별(`sourceId`: `remote-products:<uuid>` 단일 생성·필수 주입), 단독 쇼케이스 `meta.sourceId` 로그, 로컬 테스트 스텁 정본 동기화, `<QueryClientProvider key={effectiveSyncMode}>` 리마운트 및 `vite.config.ts` React 서브패스 3종(6종 싱글톤) 통일 완료** (`apps/remote-products`, `docs/service-registry.md`, `Vitest 7개 파일 / 38건`·루트 전체 `51개 파일 / 179건` 통과, PR #19)
   - **[Phase 1 - Step 1.5 (`host-vite`)] `Vite 7` 공통 껍데기 호스트(`apps/host-vite:3000`) 통합 대시보드, 3대 리모트(`Vite` 2종 + `Rsbuild/Rspack` 1종) 무-Shim 이종 번들러 결합, `shareStrategy: 'loaded-first'` + `@tanstack/react-query` 선행 로드 레이스 방어, `bootstrap-fallback` `<template>`·CSS 지연 로드 분리, `react-error-boundary` + CSS Modules 장애 격리(`RemoteErrorBoundary`), 실시간 `MfeInspector` 및 공통 호스트 아키텍처 정본(`Study 14`) 구축 완료** (`apps/host-vite`, `docs/study/14-mfe-host-shell-and-inspector-architecture.md`, `docs/service-registry.md`, `Vitest 8개 파일 / 25건`·루트 전체 `51개 파일 / 174건` 통과, PR #18)
@@ -58,8 +59,8 @@
   - 프론트엔드(`exposed/` + 경량 FSD 세그먼트 `features/{ui,api,model}` + `testing/{stubs,msw}`), 백엔드(`app.ts`/`server.ts` 분리 + `modules/`), 테스트 코드(`Co-location` 단위 테스트 + `__tests__/` 통합 테스트) 하이브리드 아키텍처 확정 및 문서 반영 완료
 - [x] **Step 0.2: 범용·최신 추천 유틸리티 및 보조 라이브러리 조사·선정 및 학습 문서 업데이트**
   - 클라이언트 패칭(`@tanstack/react-query` + `ky`), 폼·스키마 검증(`react-hook-form` + `@hookform/resolvers` + `zod`), 날짜(`date-fns`), 유틸리티(`es-toolkit`), 스타일 병합(`clsx`), TDD 모킹(`msw`, `supertest`), DB(`node:sqlite`), 버전 통제(`pnpm catalog:`) 선정 및 학습 문서 업데이트 완료
-- [x] **Step 0.3: 루트 기본 워크스페이스 설정 및 AI 워크플로우 하네스(`GEMINI.md`, `.agents/hooks.json`, `scripts/*.mjs`) 구축** (`Branch: root/chore/init-workspace-harness`, `root/chore/refine-workflow-gates`)
-  - 문서 경로: 루트 `todo.md`, `docs/features/20261022-init-workspace-harness/` 및 `docs/features/20261107-refine-workflow-gates/` (`01-plan-and-design.md`, `02-tdd-spec.md`, `03-code-review.md`)
+- [x] **Step 0.3: 루트 기본 워크스페이스 설정 및 AI 워크플로우 하네스(`GEMINI.md`, `.agents/hooks.json`, `scripts/*.mjs`) 구축** (`Branch: root/chore/init-workspace-harness`, `root/chore/refine-workflow-gates`, `root/chore/optimize-harness-gates`)
+  - 문서 경로: 루트 `todo.md`, `docs/features/20261022-init-workspace-harness/`, `docs/features/20261107-refine-workflow-gates/` 및 `docs/features/20261129-optimize-harness-gates/` (`01-plan-and-design.md`, `02-tdd-spec.md`, `03-code-review.md`)
   - `.gitignore`(`temp/`, `.mf/` 추적 제외 포함) 생성 및 루트 임시 설계서 3종(`02~04`)을 `temp/` 폴더로 이동 완료
   - `.gitattributes`, `.editorconfig`, `biome.json`, `pnpm-workspace.yaml`(`catalog:` 포함), `turbo.json`, `tsconfig.base.json`, `README.md` 생성 완료
   - 에이전트 하네스(`GEMINI.md`, `.agents/hooks.json`, `.agents/active-scope.json`, `scripts/*.mjs` 8종 — `main` 직접 쓰기 차단 및 PR 생성·머지 분리 게이트 포함) 및 Git 훅(`lefthook.yml`) TDD 구축 완료
