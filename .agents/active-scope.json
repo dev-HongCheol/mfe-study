@@ -1,8 +1,8 @@
 {
-  "scope": "products",
-  "path": "apps/remote-products",
-  "branch": "products/feat/event-source-id",
-  "featureDir": "apps/remote-products/docs/features/20261127-event-source-id",
+  "scope": "root",
+  "path": ".",
+  "branch": "root/chore/upgrade-vitest-v4",
+  "featureDir": "docs/features/20261202-upgrade-vitest-v4",
   "currentStep": 5,
   "isDocsOnly": false
 }

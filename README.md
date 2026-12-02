@@ -46,7 +46,7 @@ flowchart TD
 ## 2. 빠른 시작 가이드 (macOS & Windows 공통)
 
 ### 사전 요구 사항
-- **Node.js**: `v22.5.0` 이상 필수 (내장 `node:sqlite` 모듈 사용)
+- **Node.js**: `v22.12.0` 이상 필수 (내장 `node:sqlite` 모듈 사용)
 - **pnpm**: `v9.15+` (`corepack enable` 및 `corepack prepare pnpm@9.15.5 --activate`)
 
 ```bash
