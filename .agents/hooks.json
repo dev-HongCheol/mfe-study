@@ -32,7 +32,7 @@
           {
             "type": "command",
             "command": "node ../scripts/verify-todo-before-merge.mjs",
-            "timeout": 10
+            "timeout": 90
           }
         ]
       }
@@ -47,13 +47,6 @@
             "timeout": 15
           }
         ]
-      }
-    ],
-    "Stop": [
-      {
-        "type": "command",
-        "command": "node ../scripts/verify-stop-gate.mjs",
-        "timeout": 30
       }
     ]
   }

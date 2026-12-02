@@ -85,7 +85,7 @@
 2. **영구 아키텍처·실전 이슈·세팅 가이드 정본 6종 (`./docs/study/`)**:
    - MFE 핵심 원리 및 `Mode A vs Mode B` 비교 학습: [`./docs/study/01-mfe-concepts-and-guide.md`](./docs/study/01-mfe-concepts-and-guide.md)
    - 경량 FSD 폴더 아키텍처(`exposed/`, `features/{ui,api,model}`, `testing/`), 선정 라이브러리, SSOT 참조 원칙: [`./docs/study/02-polyrepo-and-architecture-decisions.md`](./docs/study/02-polyrepo-and-architecture-decisions.md)
-   - 5단계 TDD 워크플로우 및 하네스 5대 훅 동작 원리: [`./docs/study/03-ai-harness-and-tdd-workflow-guide.md`](./docs/study/03-ai-harness-and-tdd-workflow-guide.md)
+   - 5단계 TDD 워크플로우 및 하네스 4대 훅 · 3단 품질 게이트(`test:compact`) 동작 원리: [`./docs/study/03-ai-harness-and-tdd-workflow-guide.md`](./docs/study/03-ai-harness-and-tdd-workflow-guide.md)
    - **[구현·리뷰 필독] MFE 14대 실전 고유 이슈와 해결 아키텍처**: [`./docs/study/04-mfe-real-world-pitfalls-and-solutions.md`](./docs/study/04-mfe-real-world-pitfalls-and-solutions.md)
    - **[구현·리뷰 필독] 풀스택 서비스 16대 실전 이슈(FE·BE/DB·공통모듈·디자인)**: [`./docs/study/05-fullstack-service-real-world-issues.md`](./docs/study/05-fullstack-service-real-world-issues.md)
    - **[세팅·명령어 기록] 워크스페이스·하네스 및 각 서비스 세팅 A-to-Z 가이드**: [`./docs/study/06-workspace-and-harness-setup-guide.md`](./docs/study/06-workspace-and-harness-setup-guide.md)

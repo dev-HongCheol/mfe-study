@@ -19,4 +19,4 @@ pre-push:
     sql-sync-check:
       run: node scripts/verify-sql-sync.mjs
     unit-test:
-      run: pnpm test
+      run: node scripts/run-tests-compact.mjs

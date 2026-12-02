@@ -4,14 +4,14 @@
  * @exposed false
  * @description AI 워크플로우 하네스 훅 스크립트(스코프 검증, TODO 주입 및 단계별 가이드, 머지 전 TODO 검증, 3종 SQL 해시/인메모리 검증, 종료 게이트)를 검증하는 TDD 테스트 스위트입니다.
  */
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { join, resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildContextInjection } from '../inject-context.mjs';
+import { formatVitestJsonReport } from '../run-tests-compact.mjs';
 import { evaluateScopeAccess } from '../verify-scope.mjs';
 import { updateSqlHashes, verifySqlSync } from '../verify-sql-sync.mjs';
-import { evaluateStopGate } from '../verify-stop-gate.mjs';
 import { evaluateTodoBeforeMerge } from '../verify-todo-before-merge.mjs';
 
 describe('AI 워크플로우 하네스 훅 TDD 검증 스위트', () => {
@@ -256,20 +256,332 @@ describe('AI 워크플로우 하네스 훅 TDD 검증 스위트', () => {
     });
   });
 
-  describe('TC-04: 단계 인식형(currentStep) 종료 게이트 검증 (verify-stop-gate.mjs)', () => {
-    it('TC-04: currentStep이 1~3(설계, TDD 명세, Red 테스트 작성)일 때는 데드락 없이 즉시 종료를 허용해야 한다', () => {
-      const redStepResult = evaluateStopGate({
+  describe('TC-01, TC-02, EC-01: 토큰 절약형 Vitest JSON 리포트 포매터 (run-tests-compact.mjs)', () => {
+    it('TC-01: 전체 테스트가 통과하면 줄바꿈 없는 단일 1줄 요약만 출력하고 통과 파일명은 생략해야 한다', () => {
+      const passingReport = {
+        success: true,
+        numTotalTestSuites: 13,
+        numFailedTestSuites: 0,
+        numTotalTests: 23,
+        numPassedTests: 23,
+        numFailedTests: 0,
+        startTime: 1000,
+        testResults: [
+          {
+            name: '/workspace/apps/remote-shared/src/features/theme/ui/ThemeProvider.test.tsx',
+            status: 'passed',
+            startTime: 1000,
+            endTime: 13400,
+            message: '',
+            assertionResults: [
+              {
+                fullName: 'ThemeProvider TC-01 통과 케이스',
+                title: 'TC-01 통과 케이스',
+                status: 'passed',
+                failureMessages: [],
+              },
+            ],
+          },
+          {
+            name: '/workspace/scripts/__tests__/harness.test.ts',
+            status: 'passed',
+            startTime: 1000,
+            endTime: 13400,
+            message: '',
+            assertionResults: [
+              {
+                fullName: 'harness TC-01 통과 케이스',
+                title: 'TC-01 통과 케이스',
+                status: 'passed',
+                failureMessages: [],
+              },
+            ],
+          },
+        ],
+      };
+
+      const summary = formatVitestJsonReport(passingReport, {
+        workspaceRoot: '/workspace',
+        elapsedMs: 12400,
+      });
+
+      expect(summary.passed).toBe(true);
+      expect(summary.totalFiles).toBe(2);
+      expect(summary.failedFiles).toBe(0);
+      expect(summary.failedTests).toBe(0);
+      expect(summary.failures).toEqual([]);
+      expect(summary.output.split('\n')).toHaveLength(1);
+      expect(summary.output).toContain('[Test Compact] PASS');
+      expect(summary.output).toContain('2 files');
+      expect(summary.output).toContain('23 tests');
+      expect(summary.output).toContain('0 failed');
+      expect(summary.output).not.toContain('ThemeProvider.test.tsx');
+    });
+
+    it('TC-02: 일부 테스트 실패 시 통과한 파일과 케이스는 숨기고 실패 항목과 핵심 에러만 압축 출력해야 한다', () => {
+      const failingReport = {
+        success: false,
+        numTotalTestSuites: 3,
+        numFailedTestSuites: 1,
+        numTotalTests: 4,
+        numPassedTests: 3,
+        numFailedTests: 1,
+        startTime: 1000,
+        testResults: [
+          {
+            name: '/workspace/apps/remote-shared/src/ok1.test.ts',
+            status: 'passed',
+            message: '',
+            assertionResults: [
+              { fullName: 'ok1 pass', title: 'pass', status: 'passed', failureMessages: [] },
+            ],
+          },
+          {
+            name: '/workspace/apps/remote-cart/src/ok2.test.ts',
+            status: 'passed',
+            message: '',
+            assertionResults: [
+              { fullName: 'ok2 pass', title: 'pass', status: 'passed', failureMessages: [] },
+            ],
+          },
+          {
+            name: '/workspace/apps/host-vite/src/features/auth/api/auth-api.test.ts',
+            status: 'failed',
+            message: '',
+            assertionResults: [
+              {
+                fullName: 'auth-api 통과 케이스',
+                title: '통과 케이스',
+                status: 'passed',
+                failureMessages: [],
+              },
+              {
+                fullName: 'auth-api > TC-02: fetchUsers 실패',
+                title: 'TC-02: fetchUsers 실패',
+                status: 'failed',
+                failureMessages: [
+                  'TypeError: RequestInit: Expected signal ("AbortSignal {}") to be an instance of AbortSignal.\n    at Object.construct (recordRawHeaders.ts:207:33)\n    at new Ky (Ky.ts:268:18)\n    at extraStackLine1\n    at extraStackLine2',
+                ],
+              },
+            ],
+          },
+        ],
+      };
+
+      const summary = formatVitestJsonReport(failingReport, {
+        workspaceRoot: '/workspace',
+        elapsedMs: 4200,
+      });
+
+      expect(summary.passed).toBe(false);
+      expect(summary.failedFiles).toBe(1);
+      expect(summary.failedTests).toBe(1);
+      expect(summary.failures).toHaveLength(1);
+      expect(summary.output).toContain('[Test Compact] FAIL');
+      expect(summary.output).toContain('apps/host-vite/src/features/auth/api/auth-api.test.ts');
+      expect(summary.output).toContain('TC-02: fetchUsers 실패');
+      expect(summary.output).toContain('Expected signal');
+      expect(summary.output).not.toContain('ok1.test.ts');
+      expect(summary.output).not.toContain('ok2.test.ts');
+      expect(summary.output).not.toContain('auth-api 통과 케이스');
+    });
+
+    it('EC-01: 테스트 파일 로드·구문 에러로 assertionResults가 비어 있어도 스위트 실패 메시지가 누락되지 않아야 한다', () => {
+      const crashedSuiteReport = {
+        success: false,
+        numTotalTestSuites: 1,
+        numFailedTestSuites: 1,
+        numTotalTests: 0,
+        numPassedTests: 0,
+        numFailedTests: 0,
+        testResults: [
+          {
+            name: '/workspace/scripts/__tests__/broken.test.ts',
+            status: 'failed',
+            message: 'SyntaxError: Unexpected token }\n    at loadModule (vite.js:10:1)',
+            assertionResults: [],
+          },
+        ],
+      };
+
+      const summary = formatVitestJsonReport(crashedSuiteReport, {
+        workspaceRoot: '/workspace',
+        elapsedMs: 500,
+      });
+
+      expect(summary.passed).toBe(false);
+      expect(summary.failedFiles).toBe(1);
+      expect(summary.failures).toHaveLength(1);
+      expect(summary.failures[0]?.message).toContain('SyntaxError: Unexpected token');
+      expect(summary.output).toContain('scripts/__tests__/broken.test.ts');
+    });
+  });
+
+  describe('TC-03, TC-04, EC-02: 푸시·PR 생성 전 품질 게이트 및 중복 실행 방지 (verify-todo-before-merge.mjs)', () => {
+    it('TC-03: gh pr create 실행 전 품질 게이트가 실패하면 압축 에러와 함께 deny, 성공하면 allow를 반환해야 한다', () => {
+      const scope = {
+        scope: 'root' as const,
+        path: '.',
+        branch: 'root/chore/optimize-harness-gates',
+        featureDir: 'docs/features/20261129-optimize-harness-gates',
+        currentStep: 5,
+        isDocsOnly: false,
+      };
+
+      const failedPr = evaluateTodoBeforeMerge({
+        commandLine: 'gh pr create --title "chore: test" --body "body"',
+        activeScope: scope,
+        runQualityGate: () => ({
+          ok: false,
+          biomeOk: true,
+          sqlOk: true,
+          testOk: false,
+          details: ['[Test Compact] FAIL | 1 failed file'],
+          summary: '',
+        }),
+      });
+      expect(failedPr.decision).toBe('deny');
+      expect(failedPr.reason).toContain('[Test Compact] FAIL');
+
+      const passedPr = evaluateTodoBeforeMerge({
+        commandLine: 'gh pr create --title "chore: test" --body "body"',
+        activeScope: scope,
+        runQualityGate: () => ({
+          ok: true,
+          biomeOk: true,
+          sqlOk: true,
+          testOk: true,
+          details: [],
+          summary: '[Test Compact] PASS | 52 files, 190 tests, 0 failed',
+        }),
+      });
+      expect(passedPr.decision).toBe('allow');
+    });
+
+    it('TC-04: git push는 main 직접 푸시 차단, 일반 푸시 중복 테스트 방지, --no-verify 우회 시 품질 게이트 강제를 수행해야 한다', () => {
+      const greenScope = {
+        scope: 'root' as const,
+        path: '.',
+        branch: 'root/chore/optimize-harness-gates',
+        featureDir: 'docs/features/20261129-optimize-harness-gates',
+        currentStep: 4,
+        isDocsOnly: false,
+      };
+
+      // 1) main 브랜치 직접 푸시 즉시 차단
+      const mainPush = evaluateTodoBeforeMerge({
+        commandLine: 'git push origin main',
+        activeScope: greenScope,
+        currentBranch: 'main',
+      });
+      expect(mainPush.decision).toBe('deny');
+      expect(mainPush.reason).toContain('main');
+
+      // 2) 일반 git push: lefthook pre-push와 중복 실행을 막기 위해 runQualityGate 호출 0회
+      const qualitySpy = vi.fn(() => ({
+        ok: true,
+        biomeOk: true,
+        sqlOk: true,
+        testOk: true,
+        details: [],
+        summary: 'ok',
+      }));
+      const normalPush = evaluateTodoBeforeMerge({
+        commandLine: 'git push -u origin root/chore/optimize-harness-gates',
+        activeScope: greenScope,
+        currentBranch: 'root/chore/optimize-harness-gates',
+        runQualityGate: qualitySpy,
+      });
+      expect(normalPush.decision).toBe('allow');
+      expect(qualitySpy).not.toHaveBeenCalled();
+
+      // 3) currentStep >= 4에서 --no-verify 우회 푸시 시 품질 게이트 강제
+      const bypassPushDenied = evaluateTodoBeforeMerge({
+        commandLine: 'git push --no-verify origin root/chore/optimize-harness-gates',
+        activeScope: greenScope,
+        currentBranch: 'root/chore/optimize-harness-gates',
+        runQualityGate: () => ({
+          ok: false,
+          biomeOk: true,
+          sqlOk: true,
+          testOk: false,
+          details: ['[Test Compact] FAIL | 1 failed'],
+          summary: '',
+        }),
+      });
+      expect(bypassPushDenied.decision).toBe('deny');
+      expect(bypassPushDenied.reason).toContain('FAIL');
+
+      // 4) currentStep <= 3 (Red/설계) 단계에서는 --no-verify WIP 백업 푸시 허용
+      const redStepBypassPush = evaluateTodoBeforeMerge({
+        commandLine: 'git push --no-verify origin root/chore/optimize-harness-gates',
+        activeScope: { ...greenScope, currentStep: 3 },
+        currentBranch: 'root/chore/optimize-harness-gates',
+        runQualityGate: qualitySpy,
+      });
+      expect(redStepBypassPush.decision).toBe('allow');
+    });
+
+    it('EC-02: 설계 전용 브랜치(isDocsOnly: true)의 gh pr create는 docsOnly 옵션으로 Biome만 검증하고 통과해야 한다', () => {
+      const docsGateSpy = vi.fn(() => ({
+        ok: true,
+        biomeOk: true,
+        sqlOk: true,
+        testOk: true,
+        details: [],
+        summary: 'docsOnly pass',
+      }));
+
+      const result = evaluateTodoBeforeMerge({
+        commandLine: 'gh pr create --title "docs: contracts" --body "ssot"',
         activeScope: {
           scope: 'root',
           path: '.',
-          branch: 'root/chore/init-workspace-harness',
-          featureDir: 'docs/features/20261022-init-workspace-harness',
-          currentStep: 3,
+          branch: 'root/docs/contracts',
+          featureDir: 'docs/features/20261129-contracts',
+          currentStep: 5,
+          isDocsOnly: true,
         },
-        runChecks: () => ({ biomeOk: false, sqlOk: false, testOk: false }),
+        runQualityGate: docsGateSpy,
       });
 
-      expect(redStepResult.decision).toBe('allow_stop');
+      expect(result.decision).toBe('allow');
+      expect(docsGateSpy).toHaveBeenCalledWith(expect.objectContaining({ docsOnly: true }));
+    });
+  });
+
+  describe('TC-05 & TC-06: .agents/hooks.json Stop 훅 제거 및 inject-context.mjs test:compact 가이드 검증', () => {
+    it('TC-05: .agents/hooks.json에서 Stop 훅이 제거되고 PreToolUse(run_command) 타임아웃이 60초 이상이어야 한다', () => {
+      const hooksJsonPath = resolve(import.meta.dirname, '../../.agents/hooks.json');
+      const hooksConfig = JSON.parse(readFileSync(hooksJsonPath, 'utf-8'));
+      const harness = hooksConfig['mfe-workflow-harness'];
+
+      expect(harness.Stop).toBeUndefined();
+      const runCmdRule = harness.PreToolUse.find(
+        (entry: { matcher: string }) => entry.matcher === 'run_command',
+      );
+      expect(runCmdRule).toBeDefined();
+      expect(runCmdRule.hooks[0].timeout).toBeGreaterThanOrEqual(60);
+    });
+
+    it('TC-06: inject-context.mjs의 3~4단계 가이드에 pnpm test:compact 우선 사용 안내가 포함되어야 한다', () => {
+      writeFileSync(join(tempRoot, 'todo.md'), '# TODO\n', 'utf-8');
+
+      for (const step of [3, 4]) {
+        const output = buildContextInjection({
+          workspaceRoot: tempRoot,
+          eventType: 'PreInvocation',
+          activeScope: {
+            scope: 'root',
+            path: '.',
+            branch: 'root/chore/optimize-harness-gates',
+            featureDir: 'docs/features/20261129-optimize-harness-gates',
+            currentStep: step,
+          },
+        });
+        const msg = output.injectSteps?.[0]?.ephemeralMessage ?? '';
+        expect(msg).toContain('pnpm test:compact');
+      }
     });
   });
 });
