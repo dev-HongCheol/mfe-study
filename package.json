@@ -6,7 +6,7 @@
   "description": "Polyrepo-compatible Micro Frontend (MFE) study workspace with Vite, Rspack, Ark UI, TanStack Query, and built-in SQLite",
   "packageManager": "pnpm@9.15.5",
   "engines": {
-    "node": ">=22.5.0",
+    "node": ">=22.12.0",
     "pnpm": ">=9.15.0"
   },
   "scripts": {
@@ -21,7 +21,7 @@
     "build": "turbo run build",
     "test": "vitest run",
     "test:apps": "turbo run test",
-    "typecheck": "tsc --noEmit -p tsconfig.base.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:apps": "turbo run typecheck",
     "check": "biome check .",
     "check:write": "biome check --write .",

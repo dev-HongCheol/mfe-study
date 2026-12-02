@@ -86,7 +86,12 @@ describe('개발 환경 선택기 (dev-menu.mjs) 단위 테스트', () => {
         expect(isDirectExecution(scriptUrl)).toBe(true);
         expect(isDirectExecution(otherUrl)).toBe(false);
       } finally {
-        process.argv[1] = originalArgv1;
+        // [분기 설명] noUncheckedIndexedAccess 환경에서 process.argv[1]이 undefined였던 초기 상태도 안전하게 복원합니다.
+        if (originalArgv1 === undefined) {
+          process.argv.splice(1, 1);
+        } else {
+          process.argv[1] = originalArgv1;
+        }
       }
     });
   });

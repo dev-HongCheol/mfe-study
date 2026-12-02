@@ -22,12 +22,12 @@ flowchart TD
 ## 1. 사전 런타임 및 패키지 매니저 세팅 (`Node.js 22` & `Corepack pnpm`)
 
 ### 1.1 왜 Node.js `v22.x`와 `pnpm`을 사용하는가?
-- **Node.js `v22.5.0+` (권장 `v22.17.0+`)**: 백엔드(`apps/api-server`)에서 무거운 C++ 네이티브 빌드 도구(`node-gyp`, Visual Studio Build Tools)가 필요한 `better-sqlite3` 대신, **Node.js 공식 내장 모듈인 `node:sqlite`(`DatabaseSync`)**를 설치 없이 즉시 사용하기 위함입니다.
+- **Node.js `v22.12.0+` (권장 `v22.17.0+`)**: 백엔드(`apps/api-server`)에서 무거운 C++ 네이티브 빌드 도구(`node-gyp`, Visual Studio Build Tools)가 필요한 `better-sqlite3` 대신, **Node.js 공식 내장 모듈인 `node:sqlite`(`DatabaseSync`)**를 설치 없이 즉시 사용하기 위함입니다.
 - **`pnpm@9.15.5`**: 심볼릭 링크 기반의 빠른 설치 속도와 **`catalog:`(중앙 버전 카탈로그)** 기능을 통해 모든 마이크로 앱의 `react`, `react-dom`, `@tanstack/react-query` 버전을 한 곳에서 고정하기 위함입니다.
 
 ### 1.2 실행한 세팅 명령어 (PowerShell)
 ```powershell
-# 1. Node.js 버전 확인 (v22.5.0 이상 필수)
+# 1. Node.js 버전 확인 (v22.12.0 이상 필수)
 node -v
 
 # 2. Corepack 활성화 (Node.js에 내장된 패키지 매니저 버전 관리자)
@@ -92,7 +92,7 @@ catalog:
   es-toolkit: ^1.34.0
 
   # 3. 워크스페이스 공통 테스트 및 타입스크립트 도구
-  vitest: ^3.0.5
+  vitest: ^4.0.0
   typescript: ^5.7.3
   msw: ^2.7.0
   "@testing-library/react": ^16.2.0
