@@ -11,7 +11,7 @@
 
 | 스코프 ID | 워크스페이스 패키지명 | 경로 | 포트 | 기술 스택 / 번들러 | 구축 상태 |
 | :---: | :--- | :--- | :---: | :--- | :---: |
-| **`root`** | `mfe-study-root` | `.` | - | `Turborepo`, `Biome`, `Vitest`, `Node.js 22` | ✅ 완료 (`Phase 0`) |
+| **`root`** | `mfe-study-root` | `.` | - | `Turborepo`, `Biome`, `Vitest 4`, `Node.js 22+` | ✅ 완료 (`Phase 0` · `Vitest v4`) |
 | **`api`** | `@mfe-study/api-server` | `apps/api-server` | `4000` | `Express 5`, `node:sqlite`, `Zod`, `Supertest` | ✅ 구현 완료 (`Step 1.1`) |
 | **`shared`** | `@mfe-study/remote-shared` | `apps/remote-shared` | `3004` | `Vite 7`, `React 19`, `@ark-ui/react v5`, `clsx` | ✅ 구현 완료 (`Step 1.2` · UI 캡슐화 · React 서브패스 3종 · `sourceId` 자기 에코 차단) |
 | **`products`** | `@mfe-study/remote-products` | `apps/remote-products` | `3002` | `Vite 7`, `React 19`, `TanStack Query`, `ky` | ✅ 구현 완료 (`Step 1.3` · 무-Shim · `sourceId` · React 서브패스 6종 통일) |
