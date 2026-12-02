@@ -243,15 +243,15 @@ AI 에이전트가 헌법([`GEMINI.md`](../../GEMINI.md))을 잊어버리지 않
 1. **[`.agents/active-scope.json`](../../.agents/active-scope.json)**:
    - 현재 작업 중인 스코프(`scope`), 수정이 허용된 서비스 폴더 경로(`path`), 브랜치명(`branch`), 피처 문서 폴더(`featureDir`), 현재 TDD 단계(`currentStep: 1~5`)를 기록하는 상태 잠금 파일입니다.
 2. **[`.agents/hooks.json`](../../.agents/hooks.json)**:
-   - Antigravity 에이전트의 5대 생명주기(`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`)마다 실행할 Node.js 스크립트를 연결합니다.
+   - Antigravity 에이전트의 4대 생명주기(`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`)마다 실행할 Node.js 스크립트를 연결합니다. *(매 응답 `Stop` 훅 대신 푸시·PR 생성 직전 게이트로 통합)*
    - **⚠️ 핵심 주의사항 (상대 경로)**: Antigravity가 `.agents/hooks.json`에 등록된 명령어를 실행할 때 **현재 작업 디렉토리(`CWD`)는 루트가 아니라 `.agents/` 폴더**입니다. 따라서 명령어는 반드시 `"node ../scripts/<스크립트명>.mjs"`처럼 상위 폴더(`../`)를 가리켜야 합니다.
 3. **하네스 및 워크스페이스 스크립트 (`scripts/*.mjs`)**:
-   - [`inject-context.mjs`](../../scripts/inject-context.mjs): `SessionStart`(`systemMessage`) 및 매 턴 `PreInvocation`(`ephemeralMessage`)에서 현재 스코프, TDD 워크플로우 단계별 가이드 배너, `todo.md` 요약 및 `docs/service-registry.md` 안내를 에이전트에게 자동 주입합니다.
+   - [`inject-context.mjs`](../../scripts/inject-context.mjs): `SessionStart`(`systemMessage`) 및 매 턴 `PreInvocation`(`ephemeralMessage`)에서 현재 스코프, TDD 워크플로우 단계별 가이드 배너(`3~4단계` `pnpm test:compact` 우선 안내 포함), `todo.md` 요약 및 `docs/service-registry.md` 안내를 에이전트에게 자동 주입합니다.
    - [`verify-scope.mjs`](../../scripts/verify-scope.mjs): 파일 수정 도구 호출 전 `main`/`master` 브랜치 직접 파일 수정 차단(`Branch Gate`) 및 허용된 스코프 밖의 타 서비스 경로 수정 차단(`Scope Lock`)을 수행합니다.
-   - [`verify-todo-before-merge.mjs`](../../scripts/verify-todo-before-merge.mjs): `gh pr create`와 `gh pr merge`(`git merge`) 동시 실행 차단(`PR Gate`), 머지 직전 워킹 트리 미커밋 파일 검사, 루트 `todo.md` 및 활성 앱 `docs/todo.md` 커밋 반영 검증을 수행하며, `Lefthook pre-push`의 `--check-branch` 모드로 `main` 직접 푸시도 차단합니다.
+   - [`verify-todo-before-merge.mjs`](../../scripts/verify-todo-before-merge.mjs): `gh pr create`와 `gh pr merge`(`git merge`) 동시 실행 차단(`PR Gate`), `main` 직접 푸시 차단(`git push --no-verify` 우회 시 품질 게이트 강제, 일반 푸시는 `lefthook pre-push` 1회 실행에 위임), `gh pr create` 직전 품질 게이트 실행, 그리고 머지 직전 워킹 트리 미커밋 파일 및 루트·앱 `todo.md` 커밋 반영 검증을 수행합니다.
+   - [`verify-quality-gate.mjs`](../../scripts/verify-quality-gate.mjs) · [`run-tests-compact.mjs`](../../scripts/run-tests-compact.mjs): `Biome check .`, 3종 `SQL` 동기화, 그리고 토큰 절약형 `Vitest` 래퍼(`pnpm test:compact` — 성공 시 1줄 요약, 실패 시 실패 항목·핵심 에러만 출력)를 실행하는 공통 품질 게이트 모듈입니다.
    - [`auto-format.mjs`](../../scripts/auto-format.mjs): 파일 저장 직후 `Biome` 포맷팅을 자동 실행합니다.
    - [`verify-sql-sync.mjs`](../../scripts/verify-sql-sync.mjs): 백엔드 3종 SQL 파일의 해시 일치 여부와 인메모리 SQLite(`node:sqlite`) 순차 실행(`01 -> 02 -> 03 -> 01 -> 02`) 멱등성 및 `_schema_comments` 등록 여부를 검증합니다.
-   - [`verify-stop-gate.mjs`](../../scripts/verify-stop-gate.mjs): 에이전트가 4~5단계에서 턴을 종료하기 전 `Biome`, 3종 `SQL`, `Vitest` 통과 여부를 최종 점검합니다. *(1~3단계 및 `isDocsOnly: true` 브랜치는 데드락 방지를 위해 자동 통과)*
    - [`harness-utils.mjs`](../../scripts/harness-utils.mjs) · [`dev-menu.mjs`](../../scripts/dev-menu.mjs) · [`verify-mfe-smoke.mjs`](../../scripts/verify-mfe-smoke.mjs): 훅 공통 입출력 유틸리티, `pnpm dev` 대화형 TUI 프리셋 메뉴, 그리고 Phase 1 6개 서버 런타임 연결 스모크 검증 스크립트입니다.
 
 ---

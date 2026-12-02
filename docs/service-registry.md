@@ -11,7 +11,7 @@
 
 | 스코프 ID | 워크스페이스 패키지명 | 경로 | 포트 | 기술 스택 / 번들러 | 구축 상태 |
 | :---: | :--- | :--- | :---: | :--- | :---: |
-| **`root`** | `mfe-study-root` | `.` | - | `Turborepo`, `Biome`, `Vitest 4`, `Node.js 22+` | ✅ 완료 (`Phase 0` · `Vitest v4`) |
+| **`root`** | `mfe-study-root` | `.` | - | `Turborepo`, `Biome`, `Vitest 4`, `Node.js 22+` | ✅ 완료 (`Phase 0` · `Vitest v4` · `3단 게이트 / test:compact`) |
 | **`api`** | `@mfe-study/api-server` | `apps/api-server` | `4000` | `Express 5`, `node:sqlite`, `Zod`, `Supertest` | ✅ 구현 완료 (`Step 1.1`) |
 | **`shared`** | `@mfe-study/remote-shared` | `apps/remote-shared` | `3004` | `Vite 7`, `React 19`, `@ark-ui/react v5`, `clsx` | ✅ 구현 완료 (`Step 1.2` · UI 캡슐화 · React 서브패스 3종 · `sourceId` 자기 에코 차단) |
 | **`products`** | `@mfe-study/remote-products` | `apps/remote-products` | `3002` | `Vite 7`, `React 19`, `TanStack Query`, `ky` | ✅ 구현 완료 (`Step 1.3` · 무-Shim · `sourceId` · React 서브패스 6종 통일) |
@@ -30,7 +30,8 @@
 | **장바구니 리모트 개발 세트 기동** | `pnpm dev:cart` | `api-server(4000)` + `remote-shared(3004)` + `remote-cart(3003)`를 즉시 TUI 모드로 동시 기동 |
 | **Vite 호스트 통합 개발 세트 기동** | `pnpm dev:host-vite` | `api-server(4000)` + `remote-shared(3004)` + `remote-products(3002)` + `remote-cart(3003)` + `host-vite(3000)` 5개 서버를 즉시 TUI 모드로 동시 기동 |
 | **전체 개발 서버 일괄 기동** | `pnpm dev:all` | `turbo run dev`로 모든 마이크로 앱 및 백엔드 서버 동시 기동 |
-| **전체 TDD 테스트** | `pnpm test` | 루트 하네스 테스트(`scripts/__tests__`) 및 모든 앱 단위·통합 테스트 일괄 실행 |
+| **전체 TDD 테스트 (상세)** | `pnpm test` | 루트 하네스 테스트(`scripts/__tests__`) 및 모든 앱 단위·통합 테스트 상세 출력 일괄 실행 |
+| **토큰 절약형 압축 테스트** | `pnpm test:compact` | `scripts/run-tests-compact.mjs`로 `Vitest --reporter=json` 결과를 파싱해 통과 시 1줄 요약, 실패 시 실패 파일·케이스·핵심 에러 최대 3줄만 압축 출력 (`lefthook pre-push` · `gh pr create` 품질 게이트 연동) |
 | **포맷팅·린트 검사** | `pnpm check` | `Biome` 포맷팅·린트·`LF` 줄바꿈 검사 (자동 수정: `pnpm check:write`) |
 | **3종 SQL 해시 갱신** | `pnpm sql:update` | `apps/api-server/sql/` 내 3종 SQL의 SHA-256 해시를 `.sql-hashes.json`에 기록 |
 | **3종 SQL 무결성 검증** | `pnpm sql:verify` | 3종 SQL 해시 일치 여부 및 인메모리(`01 -> 02 -> 03 -> 01 -> 02`) 멱등성 검증 |

@@ -1,8 +1,8 @@
 {
   "scope": "root",
   "path": ".",
-  "branch": "root/chore/upgrade-vitest-v4",
-  "featureDir": "docs/features/20261202-upgrade-vitest-v4",
+  "branch": "root/chore/optimize-harness-gates",
+  "featureDir": "docs/features/20261129-optimize-harness-gates",
   "currentStep": 5,
   "isDocsOnly": false
 }

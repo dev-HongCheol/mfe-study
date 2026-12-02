@@ -33,9 +33,9 @@ export function getStepGuidanceBanner(currentStep, isDocsOnly = false) {
     case 2:
       return '📌 [현재 2단계 (TDD 명세 & 구현 승인 게이트)] "docs/templates/02-tdd-spec.template.md"를 참조해 02-tdd-spec.md를 작성하세요. 사용자 구현 승인 전까지 본 코드 구현을 금지합니다.';
     case 3:
-      return '📌 [현재 3단계 (Red: 실패 테스트 작성)] 본 코드 작성 전 실패하는 Vitest 테스트를 먼저 작성하고 Red 상태를 확인하세요.';
+      return '📌 [현재 3단계 (Red: 실패 테스트 작성)] 본 코드 작성 전 실패하는 Vitest 테스트를 먼저 작성하고 `pnpm test:compact`로 Red 상태를 확인하세요 (상세 디버깅 필요 시 실패 파일 단건 실행).';
     case 4:
-      return '📌 [현재 4단계 (Green: 본 코드 & 3종 SQL 구현)] "docs/study/04-mfe-real-world-pitfalls-and-solutions.md" 및 "docs/study/05-fullstack-service-real-world-issues.md" 방어 설계와 6대 주석 원칙을 준수해 테스트를 통과(Green)시키세요.';
+      return '📌 [현재 4단계 (Green: 본 코드 & 3종 SQL 구현)] "docs/study/04-mfe-real-world-pitfalls-and-solutions.md" 및 "docs/study/05-fullstack-service-real-world-issues.md" 방어 설계와 6대 주석 원칙을 준수하고 `pnpm test:compact`로 통과(Green)를 확인하세요.';
     case 5:
       return '📌 [현재 5단계 | 5-A(코드 리뷰) -> 5-B(PR 생성까지만 수행 후 즉시 멈춤) -> 5-C(별도 머지 승인 시 TODO·레지스트리 커밋 후 머지)] "03-code-review.md" 작성 후 PR 초안을 보고할 때는 "PR 생성 승인"만 요청하세요. ⚠️ 절대 PR 생성과 머지를 한 번에 묶어 제안하거나 연속 실행하지 말고, PR 생성까지만 완료한 뒤 턴을 종료하여 사용자의 PR 확인 및 별도 머지 결정을 대기하세요.';
     default:

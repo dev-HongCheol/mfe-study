@@ -20,6 +20,7 @@
     "dev:all": "turbo run dev",
     "build": "turbo run build",
     "test": "vitest run",
+    "test:compact": "node scripts/run-tests-compact.mjs",
     "test:apps": "turbo run test",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:apps": "turbo run typecheck",
