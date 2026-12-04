@@ -10,6 +10,7 @@
 
 - **현재 단계**: **Phase 1 — 통합 대시보드 뷰 & 핵심 프로세스 구축 단계** (`Phase 0` 사전 아키텍처·문서·하네스 구축 완료)
 - **최근 완료 작업**:
+  - **[`Vitest v4` 후속 정리 2차 (`cart`)] `apps/remote-cart/src/testing/setup.ts`의 구 `Vitest v3` 우회용 `JsdomCompatibleRequest` · `globalThis.Request`/`fetch` 몽키패치 제거 및 진행 중(in-flight)/사전 취소(pre-aborted) 표준 `AbortSignal` TDD 테스트 3건 보강 완료 (워크스페이스 전역 몽키패치 청산 완결)** (`apps/remote-cart`, `docs/service-registry.md`, `Vitest 9개 파일 / 46건`·루트 전체 `52개 파일 / 195건` 통과, PR #24)
   - **[`Vitest v4` 후속 정리 1차 (`products`)] `apps/remote-products/src/testing/setup.ts`의 구 `Vitest v3` 우회용 `JsdomCompatibleRequest` · `globalThis.fetch` 몽키패치 제거 및 진행 중(in-flight)/사전 취소(pre-aborted) 표준 `AbortSignal` TDD 테스트 3건 보강 완료** (`apps/remote-products`, `docs/service-registry.md`, `Vitest 7개 파일 / 41건`·루트 전체 `52개 파일 / 192건` 통과, PR #23)
   - **[AI 하네스 품질 게이트 개편] 매 응답 `Stop` 훅(`verify-stop-gate.mjs`) 제거, 토큰 절약형 테스트 래퍼(`pnpm test:compact` / `run-tests-compact.mjs`) 신설 및 공통 품질 게이트(`verify-quality-gate.mjs`)를 `lefthook pre-push` · `PreToolUse`(`gh pr create` / `git push --no-verify`)로 일원화 완료** (`.agents/hooks.json`, `lefthook.yml`, `scripts/`, `package.json`, `GEMINI.md`, `Study 03`, `Study 06`, `Vitest 52개 파일 / 189건` 통과, PR #22)
   - **[루트 테스트 인프라 정비] 워크스페이스 중앙 `pnpm catalog` `Vitest v4 (4.1.12)` 업그레이드, `engines.node >=22.12.0` 정렬, 루트 `tsconfig.json` 신설 및 Mac `Node v24` + `jsdom` `AbortSignal` 호환성 근본 해결 완료** (`pnpm-workspace.yaml`, `package.json`, `tsconfig.json`, `README.md`, `Study 06`, `Vitest 52개 파일 / 182건` 통과, PR #21)
