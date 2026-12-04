@@ -117,7 +117,7 @@
 | 목적 | 실행 명령어 (루트에서 실행 기준) | 동작 설명 |
 | :--- | :--- | :--- |
 | **개발 서버 기동** | `pnpm --filter @mfe-study/remote-products dev` | `vite --port 3002 --strictPort`로 `http://localhost:3002` 단독 쇼케이스, MF 컨테이너 및 `@mf-types.zip` 실시간 서빙 기동 *(사전에 `api-server:4000` 및 `remote-shared:3004` 기동 권장 — 루트 `pnpm dev:products`로 일괄 기동 가능)* |
-| **단독 TDD 테스트** | `pnpm --filter @mfe-study/remote-products test` | `Vitest` (`jsdom` + `MSW` + 로컬 `remote_shared/*` 스텁) 기반 단위·통합 테스트 `7`개 파일 / `38`건 실행 (`sourceId` 발신·유지·모드 전환 리마운트·React 서브패스 6종·무-Shim 및 `@mf-types` 누출 `0건` 정적 검증 포함) |
+| **단독 TDD 테스트** | `pnpm --filter @mfe-study/remote-products test` | `Vitest v4` (`jsdom` + `MSW` + 로컬 `remote_shared/*` 스텁, 무-패치 표준 `AbortSignal`) 기반 단위·통합 테스트 `7`개 파일 / `41`건 실행 (진행 중·사전 `AbortSignal` 취소·`sourceId` 발신·유지·모드 전환 리마운트·React 서브패스 6종·무-Shim 및 `@mf-types` 누출 `0건` 정적 검증 포함) |
 | **타입 검사 / 빌드** | `pnpm --filter @mfe-study/remote-products typecheck`<br>`pnpm --filter @mfe-study/remote-products build` | `tsc --noEmit` 검사 및 `dist/remoteEntry.js` · `dist/mf-manifest.json` · `dist/@mf-types.zip` (`dist/@mf-types/index.d.ts`) 프로덕션 번들링 |
 | **프로덕션 프리뷰** | `pnpm --filter @mfe-study/remote-products preview` | 빌드된 `dist/` 산출물을 `Port 3002`에서 서빙 |
 
