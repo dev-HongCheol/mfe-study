@@ -143,7 +143,7 @@
 | 목적 | 실행 명령어 (루트에서 실행 기준) | 동작 설명 |
 | :--- | :--- | :--- |
 | **개발 서버 기동** | `pnpm --filter @mfe-study/remote-cart dev` | `rsbuild dev` (`Port 3003`, `strictPort: true`, `cors: { origin: '*' }`)로 `http://localhost:3003` 단독 쇼케이스, MF 컨테이너 및 `@mf-types.zip` 실시간 서빙 기동 *(사전에 `api-server:4000` 및 `remote-shared:3004` 기동 권장 — 루트 `pnpm dev:cart`로 일괄 기동 가능)* |
-| **단독 TDD 테스트** | `pnpm --filter @mfe-study/remote-cart test` | `Vitest` (`jsdom` + `MSW` + 로컬 `remote_shared/*` 스텁) 기반 단위·통합 테스트 `9`개 파일 / `43`건 실행 (`cart-sync-channel` 자기 에코 차단·`QueryClient` 단위 동기화·Study 12 8대 회귀 매트릭스·`Mode B`/비로그인 빈 채널 생성 `0회` 격리 및 무-Shim·전역 CSS 금지·React 서브패스 공유 정적 회귀 검증 포함) |
+| **단독 TDD 테스트** | `pnpm --filter @mfe-study/remote-cart test` | `Vitest v4` (`jsdom` + `MSW` + 로컬 `remote_shared/*` 스텁, 무-패치 표준 `AbortSignal`) 기반 단위·통합 테스트 `9`개 파일 / `46`건 실행 (진행 중·사전 `AbortSignal` 취소·`cart-sync-channel` 자기 에코 차단·`QueryClient` 단위 동기화·Study 12 8대 회귀 매트릭스·`Mode B`/비로그인 빈 채널 생성 `0회` 격리 및 무-Shim·전역 CSS 금지·React 서브패스 공유 정적 회귀 검증 포함) |
 | **타입 검사 / 빌드** | `pnpm --filter @mfe-study/remote-cart typecheck`<br>`pnpm --filter @mfe-study/remote-cart build` | `tsc --noEmit` 무-Shim 검사 및 `dist/remoteEntry.js` · `dist/mf-manifest.json` · `dist/@mf-types.zip` (`Rsbuild v1.7.6` + `@module-federation/rsbuild-plugin@^2.9.3`) 프로덕션 번들링 |
 | **프로덕션 프리뷰** | `pnpm --filter @mfe-study/remote-cart preview` | 빌드된 `dist/` 산출물을 `Port 3003`에서 서빙 |
 

@@ -11,7 +11,7 @@
 - **스코프 ID (`Scope ID`)**: `cart`
 - **대상 경로**: `apps/remote-cart` (루트 작업은 루트 [`todo.md`](../../../todo.md)에서 통합 관리)
 - **기술 스택**: `Rsbuild (Rspack) + React 19 + TypeScript 5.7 + @module-federation/rsbuild-plugin + TanStack Query v5 + Zod + ky + es-toolkit + MSW + Vitest`
-- **최종 업데이트**: `2026-11-26`
+- **최종 업데이트**: `2026-12-05`
 - **핵심 역할**: 장바구니 목록 조회(`GET /api/cart`), 수량 추가(`POST /api/cart`), 단건·전체 삭제(`DELETE /api/cart/:id`) 기능을 담당하는 **프로젝트 최초의 `Rspack (Rsbuild)` 기반 도메인 원격 마이크로 앱**입니다 (`Port 3003`). `Vite`로 빌드된 `remote_shared`(`Port 3004`)를 이종 번들러 간 Module Federation 2.0(`mf-manifest.json` + `@mf-types.zip`)으로 런타임 소비하면서, 상위 호스트(`host-vite:3000`, `host-rspack:3001`)에 `./CartWidget` 컴포넌트를 노출합니다.
 - **노출 모듈 (`exposes`)**:
   - `./CartWidget` (`./src/exposed/CartWidget.tsx`): 장바구니 목록·합계 카드, `Mode A(CustomEvent 수신 재조회)` vs `Mode B(sharedQueryClient 공유 캐시 자동 감지)` 비교 학습 및 비인증 차단 통합 위젯 (`@mf-types.zip` 원격 타입 생성 포함)
@@ -38,6 +38,11 @@
 
 ## ✅ 4. 완료된 작업 이력
 > 사용자가 PR 머지를 승인한 직후, 실제 머지 실행 전에 완료 체크(`[x]`) 및 완료일을 기록합니다.
+
+- [x] **[`20261205-remove-jsdom-abort-patch`](./features/20261205-remove-jsdom-abort-patch/01-plan-and-design.md)**: [`Vitest v4` 후속 정리 2차] `src/testing/setup.ts`의 구 `Vitest v3` 우회용 `JsdomCompatibleRequest` · `globalThis.Request`/`fetch` 몽키패치 완전 제거 및 표준 `AbortSignal` 진행 중(in-flight)/사전 취소(pre-aborted) 검증 보강 (`Port 3003`) — **완료일: `2026-12-05`** (PR #24)
+  - **작업 브랜치**: `cart/chore/remove-jsdom-abort-patch` (`Scope: cart`)
+  - **관련 문서**: [01-plan-and-design.md](./features/20261205-remove-jsdom-abort-patch/01-plan-and-design.md) | [02-tdd-spec.md](./features/20261205-remove-jsdom-abort-patch/02-tdd-spec.md) | [03-code-review.md](./features/20261205-remove-jsdom-abort-patch/03-code-review.md)
+  - **핵심 성과**: `src/testing/setup.ts` 전역 `Request`/`fetch` 몽키패치 완전 제거(`resetMockCartFixtures()`·`sharedQueryClient.clear()`·`window.localStorage.clear()` 격리 로직 유지), `cart-api.test.ts`에 `TC-01`(MSW 지연 응답 도중 `controller.abort()` 즉시 중단), `TC-02`(몽키패치 비존재 정적·런타임 회귀 차단), `EC-01`(사전 취소 신호 전달 시 네트워크 호출 `0회` 중단) 추가, `Vitest 9개 파일 / 46건`(루트 전체 `52개 파일 / 195건`)·무-Shim `typecheck`·`rsbuild build`(`@mf-types` 소비·생성)·`Biome` 전원 통과 (`docs/service-registry.md` 반영)
 
 - [x] **[`20261124-queryclient-sync-channel`](./features/20261124-queryclient-sync-channel/01-plan-and-design.md)**: [Phase 1 - Step 1.4 후속 개선 2차] `Mode A` 자기 에코(Self-Echo) 제거 및 `QueryClient` 단위 동기화 채널 리팩토링 — **완료일: `2026-11-26`** (PR #17)
   - **작업 브랜치**: `cart/refactor/queryclient-sync-channel` (`Scope: cart`)
