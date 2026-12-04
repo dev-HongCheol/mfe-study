@@ -1,8 +1,8 @@
 {
-  "scope": "root",
-  "path": ".",
-  "branch": "root/chore/optimize-harness-gates",
-  "featureDir": "docs/features/20261129-optimize-harness-gates",
+  "scope": "products",
+  "path": "apps/remote-products",
+  "branch": "products/chore/remove-jsdom-abort-patch",
+  "featureDir": "apps/remote-products/docs/features/20261203-remove-jsdom-abort-patch",
   "currentStep": 5,
   "isDocsOnly": false
 }
