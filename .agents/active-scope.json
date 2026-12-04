@@ -1,8 +1,8 @@
 {
-  "scope": "products",
-  "path": "apps/remote-products",
-  "branch": "products/chore/remove-jsdom-abort-patch",
-  "featureDir": "apps/remote-products/docs/features/20261203-remove-jsdom-abort-patch",
+  "scope": "cart",
+  "path": "apps/remote-cart",
+  "branch": "cart/chore/remove-jsdom-abort-patch",
+  "featureDir": "apps/remote-cart/docs/features/20261205-remove-jsdom-abort-patch",
   "currentStep": 5,
   "isDocsOnly": false
 }
