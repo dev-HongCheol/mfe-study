@@ -15,6 +15,7 @@
     "dev:products": "turbo run dev --filter=@mfe-study/api-server --filter=@mfe-study/remote-shared --filter=@mfe-study/remote-products",
     "dev:cart": "turbo run dev --filter=@mfe-study/api-server --filter=@mfe-study/remote-shared --filter=@mfe-study/remote-cart",
     "dev:host-vite": "turbo run dev --filter=@mfe-study/api-server --filter=@mfe-study/remote-shared --filter=@mfe-study/remote-products --filter=@mfe-study/remote-cart --filter=@mfe-study/host-vite",
+    "dev:host-rspack": "turbo run dev --filter=@mfe-study/api-server --filter=@mfe-study/remote-shared --filter=@mfe-study/remote-products --filter=@mfe-study/remote-cart --filter=@mfe-study/host-rspack",
     "dev:shared": "turbo run dev --filter=@mfe-study/remote-shared",
     "dev:api": "turbo run dev --filter=@mfe-study/api-server",
     "dev:all": "turbo run dev",
