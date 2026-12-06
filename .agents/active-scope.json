@@ -1,8 +1,8 @@
 {
-  "scope": "shared",
-  "path": "apps/remote-shared",
-  "branch": "shared/feat/theme-source-id-and-validators",
-  "featureDir": "apps/remote-shared/docs/features/20261128-theme-source-id-and-validators",
+  "scope": "host-rspack",
+  "path": "apps/host-rspack",
+  "branch": "host-rspack/feat/dashboard",
+  "featureDir": "apps/host-rspack/docs/features/20261206-dashboard",
   "currentStep": 5,
   "isDocsOnly": false
 }

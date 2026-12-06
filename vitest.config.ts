@@ -22,6 +22,7 @@ export default defineConfig({
       'apps/remote-products/vitest.config.ts',
       'apps/remote-cart/vitest.config.ts',
       'apps/host-vite/vitest.config.ts',
+      'apps/host-rspack/vitest.config.ts',
     ],
   },
 });
