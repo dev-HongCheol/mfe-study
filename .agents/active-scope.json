@@ -1,8 +1,8 @@
 {
-  "scope": "cart",
-  "path": "apps/remote-cart",
-  "branch": "cart/chore/remove-jsdom-abort-patch",
-  "featureDir": "apps/remote-cart/docs/features/20261205-remove-jsdom-abort-patch",
+  "scope": "shared",
+  "path": "apps/remote-shared",
+  "branch": "shared/feat/theme-source-id-and-validators",
+  "featureDir": "apps/remote-shared/docs/features/20261128-theme-source-id-and-validators",
   "currentStep": 5,
   "isDocsOnly": false
 }

@@ -11,12 +11,12 @@
 - **스코프 ID (`Scope ID`)**: `shared`
 - **대상 경로**: `apps/remote-shared` (루트 작업은 루트 [`todo.md`](../../../todo.md)에서 통합 관리)
 - **기술 스택**: `Vite 7 + React 19 + TypeScript 5.7 + @module-federation/vite + @ark-ui/react v5 + clsx + TanStack Query v5 + ky + Zod + date-fns + Vitest`
-- **최종 업데이트**: `2026-11-24`
-- **핵심 역할**: 모든 호스트(`host-vite:3000`, `host-rspack:3001`)와 도메인 리모트(`remote-products:3002`, `remote-cart:3003`)가 런타임 Module Federation으로 공유하는 **원격 공통 디자인 시스템(`@ark-ui/react` + `clsx` 단일 창구 캡슐화)**, **실시간 4종 시맨틱 테마 엔진(`ThemeProvider` + CSS 변수 + 표준 `z-index` 계층)**, **공통 MFE 유틸리티(`mfeEventBus`, `useMfeEvent`, `createScopedStorage`, 포맷터, `httpClient`, 싱글톤 `sharedQueryClient`)**, 그리고 **Module Federation 2.0 정식 원격 타입 아카이브(`@mf-types.zip`, `dts.generateTypes: true`)**를 생성·서빙합니다 (`Port 3004`).
+- **최종 업데이트**: `2026-12-06`
+- **핵심 역할**: 모든 호스트(`host-vite:3000`, `host-rspack:3001`)와 도메인 리모트(`remote-products:3002`, `remote-cart:3003`)가 런타임 Module Federation으로 공유하는 **원격 공통 디자인 시스템(`@ark-ui/react` + `clsx` 단일 창구 캡슐화)**, **실시간 4종 시맨틱 테마 엔진(`ThemeProvider` + CSS 변수 + 표준 `z-index` 계층)**, **공통 MFE 유틸리티(`mfeEventBus`, `useMfeEvent`, `createScopedStorage`, 포맷터, `httpClient`, 싱글톤 `sharedQueryClient`, 유효성·에러 리포트 유틸리티)**, 그리고 **Module Federation 2.0 정식 원격 타입 아카이브(`@mf-types.zip`, `dts.generateTypes: true`)**를 생성·서빙합니다 (`Port 3004`).
 - **노출 모듈 (`exposes`)**:
   - `./ui` (`./src/exposed/ui.ts`): 기본 UI 5종(`Button`, `Heading`, `Select`, `Skeleton`, `Badge`), 인터랙티브 레이아웃 3종(`Splitter`, `Tabs`, `Collapsible`), 정적 레이아웃 5종(`Container`, `Grid`, `Flex`, `Stack`, `Card`), `clsx` 재노출
-  - `./theme` (`./src/exposed/theme.ts`): `ThemeProvider`, `useTheme`, `Z_INDEX_TOKENS`, 시맨틱 테마 CSS 변수(`--mfe-*`)
-  - `./utils` (`./src/exposed/utils.ts`): `MFE_EVENTS`, `mfeEventBus`, `useMfeEvent`, `createScopedStorage`, `formatCurrency`, `formatDate`, `formatRelativeTime`, `normalizeError`, `httpClient`, `createApiClient`, `sharedQueryClient`, `CART_QUERY_KEY`
+  - `./theme` (`./src/exposed/theme.ts`): `ThemeProvider`(`mfe:theme-changed` `sourceId` 발신·자기 에코 차단), `useTheme`, `Z_INDEX_TOKENS`, 시맨틱 테마 CSS 변수(`--mfe-*`)
+  - `./utils` (`./src/exposed/utils.ts`): `MFE_EVENTS`, `createMfeEventSourceId`, `mfeEventBus`, `useMfeEvent`, `createScopedStorage`, `formatCurrency`, `formatDate`, `formatRelativeTime`, `normalizeError`, `extractSchemaIssues`, `formatErrorReport`, `normalizeUserId`, `isThemeMode`, `isSyncMode`, `httpClient`, `createApiClient`, `sharedQueryClient`, `CART_QUERY_KEY`
 - **소비 모듈 (`remotes`) / 외부 의존성**: `N/A` (최하위 기반 원격 모듈 — 다른 마이크로 앱 코드 및 리모트 의존성 0%)
 
 ---
@@ -24,7 +24,7 @@
 ## 🚀 2. 현재 진행 중인 작업
 > 현재 활성화된 브랜치에서 진행 중인 작업입니다. (동시에 1개의 작업만 진행 권장)
 
-- *(현재 진행 중인 작업 없음 — 다음 백로그 작업 착수 시 여기에 등록)*
+- *현재 진행 중인 작업이 없습니다.*
 
 ---
 
@@ -38,6 +38,12 @@
 
 ## ✅ 4. 완료된 작업 이력
 > 사용자가 PR 머지를 승인한 직후, 실제 머지 실행 전에 완료 체크(`[x]`) 및 완료일을 기록합니다.
+
+- [x] **[`20261128-theme-source-id-and-validators`](./features/20261128-theme-source-id-and-validators/01-plan-and-design.md)**: [Step 1.2/1.5 후속 정비] `ThemeProvider` `mfe:theme-changed` 발신자 식별(`sourceId`) 및 자기 에코 차단(`MfeInspector` 4대 이벤트 `anonymous` 0건 완성), `ThemeContext` 기본 폴백 무효 테마 방어(`isThemeMode`) 및 공통 유효성·에러 리포트 유틸리티 5종(`normalizeUserId`, `isThemeMode`, `isSyncMode`, `extractSchemaIssues`, `formatErrorReport`)·타입 2종(`SchemaIssueDetail`, `ErrorReport`) 노출 (`Port 3004`) — **완료일: `2026-12-06`** (PR #20)
+  - **작업 브랜치**: `shared/feat/theme-source-id-and-validators` (`Scope: shared`)
+  - **설계 문서**: [01-plan-and-design.md](./features/20261128-theme-source-id-and-validators/01-plan-and-design.md)
+  - **TDD 명세**: [02-tdd-spec.md](./features/20261128-theme-source-id-and-validators/02-tdd-spec.md)
+  - **코드 리뷰**: [03-code-review.md](./features/20261128-theme-source-id-and-validators/03-code-review.md)
 
 - [x] **[`20261124-event-bus-source-id`](./features/20261124-event-bus-source-id/01-plan-and-design.md)**: [Step 1.4 후속 개선 1차] `remote-shared/utils` `mfeEventBus`·`useMfeEvent` 발신자 식별(`sourceId` / `ignoreSourceId`) 자기 에코 자동 필터링 및 `createMfeEventSourceId(prefix)` 헬퍼 추가 + `Study 04 (#09)` · `Study 12` 현행화 (`Port 3004`) — **완료일: `2026-11-24`** (PR #16)
   - **작업 브랜치**: `shared/feat/event-bus-source-id` (`Scope: shared`)
